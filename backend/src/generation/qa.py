@@ -1,11 +1,20 @@
+import os
+import shutil
 from pathlib import Path
-from pydoc import text
 from dotenv import load_dotenv
 from langchain_chroma import Chroma
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
-CHROMA_DIR = BACKEND_DIR / "vectorstore"
+SOURCE_CHROMA_DIR = BACKEND_DIR / "vectorstore"
+
+if os.environ.get("VERCEL"):
+    CHROMA_DIR = Path("/tmp/vectorstore")
+    if SOURCE_CHROMA_DIR.exists() and not CHROMA_DIR.exists():
+        shutil.copytree(SOURCE_CHROMA_DIR, CHROMA_DIR)
+else:
+    CHROMA_DIR = SOURCE_CHROMA_DIR
+
 load_dotenv(BACKEND_DIR / ".env")
 
 
