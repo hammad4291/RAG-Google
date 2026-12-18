@@ -24,6 +24,6 @@ build/
 *.DS_Store
 Thumbs.db
 
-# ChromaDB local persistence (optional: keep ignored if rebuilding via indexer.py)
-backend/vectorstore/
-vectorstore/
+# # ChromaDB local persistence (optional: keep ignored if rebuilding via indexer.py)
+# backend/vectorstore/
+# vectorstore/
