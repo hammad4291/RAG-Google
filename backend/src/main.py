@@ -9,7 +9,7 @@ app = FastAPI(title="Local RAG API")
 ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "https://rag-google-web.vercel.app/"
+    "https://rag-google-web.vercel.app"
     # Add your deployed frontend URL here when you host it, e.g.:
     # "https://your-frontend.vercel.app",
 ]
